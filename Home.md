@@ -77,7 +77,6 @@ This tool works by **injecting** data into pre-allocated game buffers. It does n
 
 ### 2. Supported Files
 *   This tool is optimized for **Character Models** (files typically starting with `hero_...`).
-*   It is **not** tested on static environment meshes, terrain, or special effects. Stick to armors, weapons, and character bodies for the best results.
 
 ### 3. Tools
 
