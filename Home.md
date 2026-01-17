@@ -1,126 +1,138 @@
-# Ghost of Tsushima Blender Tool
+# Ghost of Tsushima Blender Toolkit
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
-![Blender](https://img.shields.io/badge/Blender-4.0%2B-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Version](https://img.shields.io/badge/version-1.1.0-blue?style=flat-square)
+![Blender](https://img.shields.io/badge/Blender-4.0%2B-orange?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-**An Inspector, Importer, and Mod Injector for Ghost of Tsushima.**  
-Fully integrated into Blender, supporting custom weights, auto-rigging, and texture management.
-
-Created by **Dave349234**.
+**The ultimate all-in-one solution for Ghost of Tsushima modding.**  
+Import models with textures, modify them with full skeleton support, and inject them back into the game with automatic texture conversion. No external tools required.
 
 ---
 
-## Support & Updates
+## ☕ Support the Development
 
-If you enjoy this tool and want to support its development:
+**This tool is 100% Free and Open Source.**
 
-[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-Profile-blue?style=for-the-badge&logo=nexusmods)](https://www.nexusmods.com/profile/Dave349234)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Donate-red?style=for-the-badge&logo=kofi)](https://ko-fi.com/dave349234)
+Developing this toolkit took **countless hours** of reverse engineering, coding, and testing to decrypt the game's proprietary file formats. I provide this for free because I love the modding community and want to see what you create.
+
+However, maintaining this tool and adding new features (like the new Texture System) takes a lot of effort. **If this tool saved you time or helped you release a mod, please consider to support my work an buy me a coffee.** It keeps me motivated to continue development!
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-red?style=for-the-badge&logo=kofi)](https://ko-fi.com/dave349234)
+[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-My%20Profile-blue?style=for-the-badge&logo=nexusmods)](https://www.nexusmods.com/profile/Dave349234)
 
 ---
 
 ## Key Features
 
-- **Importing**: Import `.xmesh` files with all LOD support, Vertex Colors, and UV maps.
-- **Skeleton Support**: Imports the game skeleton automatically.
-- **Injection**: Inject custom meshes back into the game files. Supports custom Weights Painting and Vertex Groups.
-- **Textures**: Automatically finds texture names linked to specific sub-meshes.
-- **Texture Manager**: Can copy required texture files from the game dump to your mod folder automatically.
-- **Auto-Match**: Batch-assigns multiple Blender objects to game slots based on vertex count (buggy + not really good).
-- **Auto-Rig**: "Snap to Bone" feature to rigidly bind accessories (like helmets) to a specific bone without manual painting.
-- **Mod Combiner**: Merge multiple mesh mods.
+*   **Full Importer:** Import `.xmesh` files with correct LODs.
+*   **Auto-Texture Import (New):** Automatically finds, converts, and applies game textures (Diffuse, Normal, Specular, etc.) to the model inside Blender upon import.
+*   **Auto-Texture Export (New):** The tool reads your Blender materials (Principled BSDF) and automatically converts/exports your custom textures to the game's `.sps` format during injection.
+*   **UV & Weight Fixes:** Completely rewritten parser for UV Maps and Bone Weights to ensure 100% accuracy with no broken geometry or spiky deformations.
+*   **Skeleton & Rigging:** Automatically imports the game skeleton with correct hierarchy.
+*   **Mod Injector:** Inject custom meshes back into the game archives without manual hex editing.
+*   **Auto-Rigging:** "Snap to Bone" feature to easily rig static items (like helmets or swords) to a specific bone.
+*   **Mod Combiner:** Merge multiple `.xpps` mods from different creators into a single compatibility patch.
 
 ---
 
 ## Installation
 
-1. Download the latest release `.zip` file from the **Releases** section on the right.
-2. Open Blender (4.0 or higher)
-3. Go to **Edit > Preferences > Add-ons**.
-4. Click **Install** and select the zip file.
-5. Enable the checkbox for **"Import-Export: Ghost of Tsushima Tool"**.
+1.  Download the latest `.zip` from the **Releases** tab.
+2.  Open Blender (**Version 4.0 or higher**).
+3.  Go to `Edit` -> `Preferences` -> `Add-ons`.
+4.  Click **Install...** and select the downloaded zip file.
+5.  Check the box to enable **"Import-Export: Ghost of Tsushima Tool"**.
 
 ---
 
-## Usage Guide
+## Comprehensive Workflow Guide
 
-### 1. Importing Models
-1. Open the **"Ghost Tool"** tab in the N-Panel (Right side of 3D View).
-2. Click the folder icon to select your `.xmesh` file.
-3. Click **Scan Model** to read the file structure.
-   - *Note: Ensure the corresponding `hero.xpps` and `game.sprig.texmeshman` files are in the same folder or properly linked.*
-4. Select the sub-meshes you want in the list (or use **Select All**).
-5. Click **Import Checked** (or **Import All**).
-   - If "Import Skeleton" is checked, the mesh will be rigged to an Armature.
+Follow this guide to ensure your textures and meshes load correctly.
 
-### 2. Modding & Injection
-1. Create your custom mesh in Blender.
-   - You can use custom **Vertex Groups** (named `Bone_0`, `Bone_1`, etc.) for weight painting.
-2. Select the original `.xmesh` file in the tool.
-3. Select the sub-mesh you want to replace in the UI list.
-4. Click **Add to Inject List**.
-5. Assign your custom Blender Object to the slot in the "Injector / Modding" panel.
-6. (Optional) Set the **Texture Assets Root** path if you want the tool to copy textures for you.
-7. Click **Inject / Export Mod**.
-   - A new folder with the modded files will be created automatically.
+### Part 1: Setup & Import
+*Before importing, tell the tool where your game files are.*
 
-## ⚠️ Important Limitations
+1.  Open the **Ghost Tool** tab in the N-Panel.
+2.  **Model:** Select the `.xmesh` file you want to edit.
+    *   *Note:* The `hero.xpps` and `game.sprig.texmeshman` files must be in the same folder as the `.xmesh`.
+3.  **Texture Root:** Select the folder where you have dumped the game's raw texture assets (the `.sps` files).
+    *   *Crucial:* If you set this path, the tool will **automatically search and import textures** for the model.
+4.  Click **Scan Model**.
+5.  Select the desired mesh parts in the list.
+6.  Click **Import Checked** or **Import All**.
+    *   *Result:* The mesh appears in the viewport, rigged to the skeleton, with **Materials and Textures already applied**.
 
-Before you start modding, please be aware of these technical constraints:
+### Part 2: Modding in Blender
+*Now you can modify the mesh or create a completely new one.*
 
-### 1. File Size Limits (Vertex Count)
-This tool works by **injecting** data into pre-allocated game buffers. It does not resize the memory blocks.
-*   Your custom mesh **CANNOT** have more vertices or triangles than the original sub-mesh you are replacing.
-*   If your mesh is too large, the tool will block the injection to prevent file corruption.
-*   **Tip:** Use the *Auto-Match* feature or Blender's *Decimate* modifier to reduce your poly count until it fits.
+1.  **Geometry:** Edit the mesh as needed. Ensure you stay within reasonable vertex counts.
+2.  **Rigging:**
+    *   The mesh must be parented to the imported skeleton.
+    *   Use **Vertex Groups** matching the bone names (e.g., `Bone_0`, `Bone_1`) for weighting.
+    *   *Tip:* Use the "Snap to Bone" tool in the panel for rigid objects like masks or helmets.
+3.  **Materials & Textures (New System):**
+    *   Select your mesh and go to the **Shader Editor**.
+    *   Use a standard **Principled BSDF** node.
+    *   Connect your textures to the corresponding inputs:
+        *   **Base Color** -> Diffuse Map
+        *   **Normal** -> Normal Map (via Normal Map node)
+        *   **Roughness** -> Roughness Map
+        *   **Metallic** -> Metallic Map
+        *   **Emission** -> Emission Map
+    *   *Note:* You do not need to convert anything. Use standard `.png`, `.jpg`, or `.tga` files. The tool handles the rest.
 
-### 2. Supported Files
-*   This tool is optimized for **Character Models** (files typically starting with `hero_...`).
+### Part 3: Export & Injection
+*The tool will now package your mod.*
 
-### 3. Tools
+1.  Select the **Original .xmesh file** in the tool panel.
+2.  In the "Found Meshes" list, select the original part you are replacing (e.g., the original helmet).
+3.  Click **Add to Inject List**.
+4.  In the "Injector" section below, assign your **Custom Blender Object** to the slot.
+5.  Ensure **Texture Assets Root** is still set correctly.
+6.  Click **Inject / Export Mod**.
 
-#### Texture Inspector
-- Select a mesh in the list and click **Show Textures**.
-- The tool reads the game database to tell you exactly which texture files (Diff, Norm, Spec) this mesh uses.
-- Use the **Copy** buttons to copy filenames to the clipboard.
-
-#### Auto-Match (Batch Processing)
-- Useful for LODs or processing many parts at once.
-- Select multiple objects in Blender.
-- Set the **Target LOD** ID.
-- Click **Auto Match Selected**. The tool will try to fit your objects into the game slots based on vertex count capacity.
-
-#### Auto-Rig (Snap to Bone)
-- Great for stiff objects like helmets.
-- Select your mesh in the Replacement List.
-- Enter the bone name (e.g., `Bone_5`) and click **Snap to Bone**.
-- The tool creates the vertex group and assigns 100% weight automatically.
-
-### 4. Mod Combiner
-Use this if you have multiple mods (from other creators or yourself) that modifed `.xmesh` files. E.g. if you want to combine a costum helmet with costum hair.
-1. Select the original (unmodified) `hero.xpps` at the top.
-2. Under "Mod Combiner", add the `.xpps` files of the mods you want to merge.
-3. Click **Scan for Changes**.
-4. If conflicts are found (two mods editing the same mesh hash), resolve them in the list by selecting the desired version.
-5. Click **Create Merged Mod**.
+**What happens now?**
+*   The tool calculates the new geometry.
+*   It reads your Material Nodes.
+*   It automatically converts your textures to the game's `.sps` format using `texconv`.
+*   It creates a new mod folder ready for packing.
 
 ---
 
-## How to Contribute?
+## Advanced Tools
 
-This is an open-source project, and contributions are welcome! If you want to improve the tool, fix bugs, or add features, please follow these steps:
+### Mod Combiner (Conflict Solver)
+If you use multiple mods that edit the same character file (e.g., a Hair mod and a Cape mod), they will conflict.
+1.  Load the original `hero.xpps`.
+2.  Add the `.xpps` files from the mods you want to combine.
+3.  Click **Scan for Changes**.
+4.  The list will show you which mesh parts are being modified. Select the version you want to keep.
+5.  Click **Create Merged Mod** to generate a compatibility patch.
 
-### Reporting Bugs
-If you find a bug, please [open a new Issue](https://github.com/coolab342/Ghost-of-Tsushima-Toolkit-for-Blender/issues) and describe the problem.
+### Texture Inspector
+If you want to know exactly which texture file (hash) belongs to a specific mesh:
+1.  Select a mesh in the list.
+2.  Click **Show Textures**.
+3.  A popup will list all associated texture filenames found in the database.
 
-### Pull Requests (Code Changes)
-1.  **Fork** this repository to your own GitHub account.
-2.  **Clone** your fork to your local machine.
-3.  Create a new **branch** for your changes.
-4.  Make your changes and commit them.
-5.  **Push** to your fork.
-6.  Open a **Pull Request** back to this main repository.
+---
+
+## Important Technical Limitations
+
+*   **Vertex Count Limit:** You **cannot** exceed the vertex count of the original mesh you are replacing. The tool injects data into existing pre-allocated memory buffers.
+    *   *Solution:* If export fails, use Blender's "Decimate" modifier to lower the poly count.
+*   **File Support:** Currently optimized for Character Models (`hero_...`).
+
+---
+
+## Changelog
+
+### v1.1.0 - The Texture & Stability Update
+*   **NEW: Auto-Texture Export:** The tool now fully supports custom textures. It analyzes your Blender Material nodes and converts your images to `.sps` automatically during injection.
+*   **NEW: Auto-Texture Import:** When importing a game mesh, the tool now attempts to locate and apply the original textures from your dump folder automatically.
+*   **FIX: Broken UV Maps:** Fixed a critical bug in the parser that caused UVs to be scrambled or flipped on certain armor pieces.
+*   **FIX: Bone Weights:** Fixed an issue where vertex weights were not normalized correctly, causing "spiky" deformations during animation.
+*   **FIX:** Improved stability when handling missing DB files.
 
 ---
 
@@ -136,5 +148,15 @@ You are free to use, modify, and redistribute this software (even commercially).
 See the [LICENSE](https://github.com/coolab342/Ghost-of-Tsushima-Toolkit-for-Blender/blob/main/LICENSE.txt) file for details.
 
 ---
+
+**This addon uses DirectXTex by Microsoft.**
+DirectXTex is licensed under the MIT License.
+Copyright (c) Microsoft Corporation.
+https://github.com/microsoft/DirectXTex
+The DirectXTex executables are redistributed unmodified.
+
+---
+
+*Made with ❤️*
 
 *Disclaimer: This tool is not affiliated with Sucker Punch Productions or Sony Interactive Entertainment.*
